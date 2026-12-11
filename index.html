@@ -12,6 +12,148 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
+
+    <!-- ACTIVITY PDF VIEWER STYLES -->
+    <style>
+        .activity-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 0 20px 22px;
+            flex-wrap: wrap;
+        }
+
+        .activity-view-btn {
+            border: none;
+            cursor: pointer;
+            font: inherit;
+            background: #171717;
+            color: #fff;
+            padding: 11px 24px;
+            border-radius: 6px;
+            transition: 0.2s ease;
+        }
+
+        .activity-view-btn:hover {
+            background: #444;
+            transform: translateY(-2px);
+        }
+
+        .activity-download {
+            color: inherit;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .activity-download:hover {
+            opacity: 0.65;
+        }
+
+        /* PDF MODAL */
+
+        .pdf-modal {
+            width: min(1000px, 94vw);
+            height: 90vh;
+            max-width: none;
+            max-height: none;
+            padding: 0;
+            border: none;
+            border-radius: 12px;
+            background: #181818;
+            color: white;
+            overflow: hidden;
+        }
+
+        .pdf-modal::backdrop {
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(5px);
+        }
+
+        .pdf-modal[open] {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pdf-modal-header {
+            min-height: 65px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            background: #202020;
+            border-bottom: 1px solid #383838;
+        }
+
+        .pdf-modal-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .pdf-modal-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .pdf-modal-download {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .pdf-modal-download:hover {
+            opacity: 0.7;
+        }
+
+        .pdf-modal-close {
+            width: 35px;
+            height: 35px;
+            border: none;
+            border-radius: 6px;
+            background: #383838;
+            color: white;
+            font-size: 23px;
+            cursor: pointer;
+        }
+
+        .pdf-modal-close:hover {
+            background: #555;
+        }
+
+        .pdf-modal-body {
+            flex: 1;
+            min-height: 0;
+            background: #333;
+        }
+
+        .pdf-modal-body iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+        }
+
+        @media (max-width: 600px) {
+            .pdf-modal {
+                width: 100%;
+                height: 100%;
+                border-radius: 0;
+            }
+
+            .pdf-modal-header {
+                padding: 10px 14px;
+            }
+
+            .pdf-modal-title {
+                font-size: 13px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -21,6 +163,7 @@
     <!-- HEADER -->
     <header class="site-header" id="top">
         <nav class="navbar container" aria-label="Primary navigation">
+
             <a class="brand" href="#top" aria-label="Home">CMY<span>.</span></a>
 
             <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
@@ -32,6 +175,7 @@
                 <a href="#work">Work</a>
                 <a href="#contact">Contact</a>
             </div>
+
         </nav>
     </header>
 
@@ -41,6 +185,7 @@
         <section class="hero container section" id="home" aria-labelledby="hero-title">
 
             <div class="hero-content reveal">
+
                 <p class="eyebrow">Computer Science Student</p>
 
                 <h1 id="hero-title">
@@ -68,17 +213,20 @@
                         Get in touch <span aria-hidden="true">→</span>
                     </a>
                 </div>
+
             </div>
 
             <div class="hero-profile reveal">
+
                 <div class="profile-ring">
-                    <img src="assets/images/profile.jpg" alt="Portrait of Charles Michell T. Ibañez" />
+                    <img src="assets/images/profile.jpg" alt="Portrait of Charles Michael T. Ybañez" />
                 </div>
 
                 <p class="profile-caption">
                     <span class="status-dot"></span>
                     Available for learning opportunities
                 </p>
+
             </div>
 
         </section>
@@ -313,6 +461,7 @@
                         </article>
 
                     </div>
+
                 </div>
 
                 <!-- LABORATORY -->
@@ -376,15 +525,29 @@
                         <article class="work-card">
 
                             <div class="card-body">
-                                <p class="card-label">Activity 1</p>
+                                <p class="card-label">PDF DOCUMENT · ACTIVITY 1</p>
                                 <h4>ACT1Ybanez</h4>
+                                <p>Academic activity submission.</p>
                             </div>
 
-                            <iframe
-                                src="assets/activities/ACT1Ybanez%20(1).pdf"
-                                class="activity-pdf"
-                                title="Activity 1 PDF">
-                            </iframe>
+                            <div class="activity-actions">
+
+                                <button
+                                    class="activity-view-btn"
+                                    type="button"
+                                    data-pdf="assets/activities/ACT1Ybanez%20(1).pdf"
+                                    data-title="ACT1Ybanez (1).pdf">
+                                    View PDF →
+                                </button>
+
+                                <a
+                                    class="activity-download"
+                                    href="assets/activities/ACT1Ybanez%20(1).pdf"
+                                    download="ACT1Ybanez (1).pdf">
+                                    Download ↓
+                                </a>
+
+                            </div>
 
                         </article>
 
@@ -392,15 +555,29 @@
                         <article class="work-card">
 
                             <div class="card-body">
-                                <p class="card-label">Activity 2</p>
+                                <p class="card-label">PDF DOCUMENT · ACTIVITY 2</p>
                                 <h4>YbanezACT2</h4>
+                                <p>Academic activity submission.</p>
                             </div>
 
-                            <iframe
-                                src="assets/activities/YbanezACT2%20(1).pdf"
-                                class="activity-pdf"
-                                title="Activity 2 PDF">
-                            </iframe>
+                            <div class="activity-actions">
+
+                                <button
+                                    class="activity-view-btn"
+                                    type="button"
+                                    data-pdf="assets/activities/YbanezACT2%20(1).pdf"
+                                    data-title="YbanezACT2 (1).pdf">
+                                    View PDF →
+                                </button>
+
+                                <a
+                                    class="activity-download"
+                                    href="assets/activities/YbanezACT2%20(1).pdf"
+                                    download="YbanezACT2 (1).pdf">
+                                    Download ↓
+                                </a>
+
+                            </div>
 
                         </article>
 
@@ -631,6 +808,7 @@
 
     <!-- FOOTER -->
     <footer class="footer">
+
         <div class="container">
 
             <p>
@@ -641,16 +819,125 @@
             <a href="#top" class="back-to-top">Back to top ↑</a>
 
         </div>
+
     </footer>
 
     <!-- IMAGE LIGHTBOX -->
     <dialog class="lightbox" aria-labelledby="lightbox-title">
+
         <button class="lightbox-close" type="button" aria-label="Close image">×</button>
+
         <img src="" alt="" />
+
         <p id="lightbox-title"></p>
+
     </dialog>
 
+    <!-- PDF VIEWER MODAL -->
+    <dialog class="pdf-modal" id="pdfViewer" aria-labelledby="pdfTitle">
+
+        <div class="pdf-modal-header">
+
+            <h3 class="pdf-modal-title" id="pdfTitle">
+                Activity PDF
+            </h3>
+
+            <div class="pdf-modal-controls">
+
+                <a
+                    class="pdf-modal-download"
+                    id="pdfDownload"
+                    href="#"
+                    download>
+                    Download ↓
+                </a>
+
+                <button
+                    class="pdf-modal-close"
+                    type="button"
+                    id="closePdf"
+                    aria-label="Close PDF viewer">
+                    ×
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="pdf-modal-body">
+
+            <iframe
+                id="pdfFrame"
+                src=""
+                title="PDF document viewer">
+            </iframe>
+
+        </div>
+
+    </dialog>
+
+    <!-- EXISTING JAVASCRIPT -->
     <script src="script.js"></script>
+
+    <!-- PDF VIEWER FUNCTIONALITY -->
+    <script>
+        const pdfModal = document.getElementById("pdfViewer");
+        const pdfFrame = document.getElementById("pdfFrame");
+        const pdfTitle = document.getElementById("pdfTitle");
+        const pdfDownload = document.getElementById("pdfDownload");
+        const closePdf = document.getElementById("closePdf");
+
+        // OPEN PDF VIEWER
+        document.querySelectorAll(".activity-view-btn").forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                const pdfPath = this.dataset.pdf;
+                const title = this.dataset.title;
+
+                pdfTitle.textContent = title;
+
+                // Display the PDF with browser PDF controls
+                pdfFrame.src = pdfPath + "#toolbar=1&navpanes=1&view=FitH";
+
+                // Set the correct download file
+                pdfDownload.href = pdfPath;
+                pdfDownload.download = title;
+
+                // Open the PDF modal
+                pdfModal.showModal();
+
+            });
+
+        });
+
+        // CLOSE PDF VIEWER
+        function closePDF() {
+            pdfModal.close();
+            pdfFrame.src = "";
+        }
+
+        closePdf.addEventListener("click", closePDF);
+
+        // CLOSE WHEN CLICKING OUTSIDE THE MODAL
+        pdfModal.addEventListener("click", function (event) {
+
+            if (event.target === pdfModal) {
+                closePDF();
+            }
+
+        });
+
+        // CLEAR PDF AFTER CLOSING
+        pdfModal.addEventListener("close", function () {
+            pdfFrame.src = "";
+        });
+
+        // CLOSE USING ESCAPE KEY
+        pdfModal.addEventListener("cancel", function () {
+            pdfFrame.src = "";
+        });
+    </script>
 
 </body>
 </html>
